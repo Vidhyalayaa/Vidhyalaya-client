@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import { API } from '../api';
 
 const SchoolList = () => {
   const [schools, setSchools] = useState([]);
@@ -8,7 +8,7 @@ const SchoolList = () => {
   useEffect(() => {
     const fetchSchools = async () => {
       try {
-        const response = await axios.get('http://localhost:8081/api/postschool');
+        const response = await API.get('/postschool');
         if (response.status === 200) {
           setSchools(response.data); // Assuming response.data is an array of schools
         } else {

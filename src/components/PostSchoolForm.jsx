@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import { API } from '../api';
 import toast, { Toaster } from 'react-hot-toast';
 
 const PostSchoolForm = ({ fetchPosts }) => {
@@ -58,7 +58,7 @@ const PostSchoolForm = ({ fetchPosts }) => {
     setIsSubmitting(true);
 
     try {
-        const response = await axios.post('http://localhost:8081/api/postschool', formData);
+        const response = await API.post('/postschool', formData);
         
         // Check if the response is successful
         if (response.status === 201) {

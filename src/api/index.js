@@ -1,8 +1,7 @@
 import axios from "axios";
 
-// Create an instance of axios with a base URL for the local API
-const API = axios.create({
-  baseURL: "http://localhost:8081/api/",
+export const API = axios.create({
+  baseURL: process.env.REACT_APP_API_URL || "http://localhost:8081/api/",
 });
 
 // Function to handle user signup

@@ -1,12 +1,12 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import { API } from '../../api';
 
 // Fetch user data if the token is present
 export const fetchUserData = createAsyncThunk('user/fetchUserData', async (_, { rejectWithValue }) => {
   try {
     const token = localStorage.getItem('vidhyalaya-app-token');
     if (token) {
-      const response = await axios.get('http://localhost:8081/api/user', {
+      const response = await API.get('/user', {
         headers: {
           Authorization: `Bearer ${token}`,
         },

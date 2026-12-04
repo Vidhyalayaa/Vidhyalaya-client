@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { useDispatch } from "react-redux";
 import { loginSuccess } from "../redux/reducers/userSlice";
+import { UserSignIn } from "../api";
 
 const SignIn = () => {
   const dispatch = useDispatch();
@@ -23,10 +23,7 @@ const SignIn = () => {
     setButtonDisabled(true);
     if (validateInputs()) {
       try {
-        const res = await axios.post("http://localhost:8081/api/user/login", {
-          email,
-          password,
-        });
+        const res = await UserSignIn({ email, password });
         dispatch(loginSuccess(res.data)); // Save the user info in Redux
         alert("Login Success");
       } catch (err) {
