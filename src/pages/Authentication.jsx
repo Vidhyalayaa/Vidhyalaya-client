@@ -4,6 +4,7 @@ import styled from "styled-components";
 import AuthImage from "../utils/Images/bro.png";
 import SignIn from "../components/SignIn";
 import SignUp from "../components/SignUp";
+import { MAP_URL } from "../config/portal";
 
 const Container = styled.div`
   flex: 1;
@@ -64,6 +65,13 @@ const TextButton = styled.span`
   font-weight: 600;
 `;
 
+const MapLink = styled.a`
+  color: ${({ theme }) => theme.primary};
+  font-weight: 600;
+  margin-top: 8px;
+  text-decoration: underline;
+`;
+
 const Authentication = () => {
   const [login, setLogin] = useState(false);
   return (
@@ -90,6 +98,9 @@ const Authentication = () => {
             </Text>
           </>
         )}
+        <MapLink href={MAP_URL} target="_blank" rel="noopener noreferrer">
+          Explore the 3D map
+        </MapLink>
       </Right>
     </Container>
   );

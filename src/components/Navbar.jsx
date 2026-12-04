@@ -3,6 +3,7 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '../redux/reducers/userSlice'; // Update the import to use the correct action
 import { Link } from 'react-router-dom';
+import { MAP_URL } from '../config/portal';
 
 const Navbar = () => {
   const dispatch = useDispatch();
@@ -18,6 +19,9 @@ const Navbar = () => {
       <Link to="/" className="text-2xl font-bold hover:text-blue-300">YourApp</Link>
 
       <div className="flex items-center space-x-6">
+        <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-blue-300">
+          3D Map
+        </a>
         <Link to="/about" className="hover:text-blue-300">About</Link>
         <Link to="/blogs" className="hover:text-blue-300">Blogs</Link>
         <Link to="/contact" className="hover:text-blue-300">Contact Us</Link>

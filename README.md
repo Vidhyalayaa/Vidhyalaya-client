@@ -1,5 +1,17 @@
 # Getting Started with Create React App
 
+## Connected services
+
+The client links to the public 3D map at
+`https://vidhyalayaa.github.io/3d-map/openstreetmap/`. Override it at build time
+with `REACT_APP_MAP_URL` when deploying to a different map URL.
+
+Set `REACT_APP_API_URL` to the deployed server API base URL (including `/api/`)
+in the hosting provider's build environment. For local development, it defaults
+to `http://localhost:8081/api/`. Do not commit production environment values.
+
+Copy `.env.example` to `.env` for local overrides; `.env` is ignored by Git.
+
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 ## Available Scripts
