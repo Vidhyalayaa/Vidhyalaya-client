@@ -1,13 +1,13 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import { API } from '../../api';
 
 export const fetchPosts = createAsyncThunk('blog/fetchPosts', async () => {
-  const response = await axios.get('/api/posts');
+  const response = await API.get('/posts');
   return response.data;
 });
 
 export const createPost = createAsyncThunk('blog/createPost', async (newPost) => {
-  const response = await axios.post('/api/posts', newPost);
+  const response = await API.post('/posts', newPost);
   return response.data;
 });
 

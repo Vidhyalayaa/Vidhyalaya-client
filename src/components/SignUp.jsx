@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import { UserSignUp } from "../api";
 
 const SignUp = () => {
   const [loading, setLoading] = useState(false);
@@ -23,12 +23,12 @@ const SignUp = () => {
     setButtonDisabled(true);
     if (validateInputs()) {
       try {
-        const res = await axios.post("http://localhost:8081/api/user/signup", {
+        const res = await UserSignUp({
           fullname: name,
           email,
           password,
           registrationNumber,
-          userImage
+          userImage,
         });
         alert("Account Created Successfully");
         console.log("Response:", res.data);

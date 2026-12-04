@@ -39,4 +39,21 @@ describe("API base URL", () => {
       baseURL: "http://localhost:8081/api/",
     });
   });
+
+  it("uses the configured client for authentication requests", async () => {
+    const axios = require("axios").default;
+    const { UserSignIn, UserSignUp } = require("./index");
+    const client = axios.create.mock.results[0].value;
+
+    await UserSignIn({ email: "student@example.test", password: "pass" });
+    await UserSignUp({ email: "student@example.test" });
+
+    expect(client.post).toHaveBeenNthCalledWith(1, "/user/login", {
+      email: "student@example.test",
+      password: "pass",
+    });
+    expect(client.post).toHaveBeenNthCalledWith(2, "/user/signup", {
+      email: "student@example.test",
+    });
+  });
 });

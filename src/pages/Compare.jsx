@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API } from '../api';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import { ToastContainer, toast } from 'react-toastify';
 import L from 'leaflet';
@@ -27,12 +28,8 @@ const Compare = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch('http://localhost:8081/api/postschool');
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        const data = await response.json();
-        setSchools(data);
+        const response = await API.get('/postschool');
+        setSchools(response.data);
       } catch (error) {
         console.error('Error fetching data:', error);
       }

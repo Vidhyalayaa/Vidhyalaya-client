@@ -9,7 +9,10 @@ import Authentication from "./Authentication";
 
 jest.mock("axios", () => ({
   __esModule: true,
-  default: { post: jest.fn() },
+  default: {
+    post: jest.fn(),
+    create: jest.fn(() => ({ post: jest.fn() })),
+  },
 }));
 
 it("offers the public 3D map link on the sign-in screen", () => {

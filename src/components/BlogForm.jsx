@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import { API } from '../api';
 import toast, { Toaster } from 'react-hot-toast';
 
 const BlogForm = ({ fetchPosts }) => {
@@ -23,7 +23,7 @@ const BlogForm = ({ fetchPosts }) => {
     setIsSubmitting(true);
 
     try {
-      const response = await axios.post('http://localhost:8081/api/post', formData);
+      const response = await API.post('/post', formData);
       if (response.status === 201) {
         toast.success('Post created successfully!', {
           style: {
